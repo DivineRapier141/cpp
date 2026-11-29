@@ -69,7 +69,7 @@ public:
 /* Альтернативна реалізація operator+ як дружньої функції:
    friend IntArray operator+(const IntArray& lhs, const IntArray& rhs);
 
-   
+
    IntArray operator+(const IntArray& lhs, const IntArray& rhs) {
        if (lhs._data.size() != rhs._data.size()) throw invalid_argument("Різна довжина.");
        IntArray res(lhs._data.size());
@@ -79,30 +79,55 @@ public:
 */
 
 int main() {
+    cout << "=== 1. ЗВИЧАЙНІ ДАНІ ТА ОПЕРАЦІЇ ===\n";
     IntArray a(vector<int>{10, -5, 20, 3});
     IntArray b(vector<int>{1, 5, -10, 7});
 
     IntArray c = a + b;
     IntArray d = a * 3;
-    cout << "c[0] = " << c[0] << ", d[2] = " << d[2] << "\n";
-    cout << "max = " << a.max() << ", min = " << a.min() << ", sum = " << a.sum() << "\n";
+    cout << "Перший елемент суми (a + b)[0] = " << c[0] << "\n";
+    cout << "Третій елемент добутку (a * 3)[2] = " << d[2] << "\n";
+    cout << "Максимум масиву a = " << a.max() << "\n";
+    cout << "Мінімум масиву a = " << a.min() << "\n";
+    cout << "Сума елементів масиву a = " << a.sum() << "\n";
 
     a.sort();
-    cout << "min after sort = " << a[0] << "\n";
+    cout << "Перший елемент після сортування a[0] = " << a[0] << "\n";
 
+    cout << "\n=== 2. КОПІЮВАННЯ ТА ДОСТУП ЗА ІНДЕКСОМ [] ===\n";
     IntArray copy_a = a;
     copy_a[0] = 999;
     const IntArray const_arr(vector<int>{7, 8, 9});
-    cout << "orig[0] = " << a[0] << ", copy[0] = " << copy_a[0] << ", const[1] = " << const_arr[1] << "\n";
+    cout << "Оригінал a[0] (не змінився) = " << a[0] << "\n";
+    cout << "Змінена копія copy_a[0] = " << copy_a[0] << "\n";
+    cout << "Читання з константного масиву const_arr[1] = " << const_arr[1] << "\n";
 
+    cout << "\n=== 3. ГРАНИЧНІ ДАНІ ===\n";
     IntArray empty_arr;
     IntArray single_arr(1, 42);
-    cout << "empty sum = " << empty_arr.sum() << ", single max = " << single_arr.max() << "\n";
+    cout << "Сума порожнього масиву = " << empty_arr.sum() << "\n";
+    cout << "Максимум масиву з одного елемента = " << single_arr.max() << "\n";
+    cout << "Мінімум масиву з одного елемента = " << single_arr.min() << "\n";
+
+    cout << "\n=== 4. ПЕРЕВІРКА НЕКОРЕКТНИХ ОПЕРАЦІЙ ===\n";
+    try {
+        IntArray bad_sum = a + single_arr;
+    } catch (const exception& e) {
+        cout << "Виняток при додаванні: " << e.what() << "\n";
+    }
 
     try {
-        IntArray bad = a + single_arr;
+        int val = a[10];
+        (void)val;
     } catch (const exception& e) {
-        cout << "Помилка: " << e.what() << "\n";
+        cout << "Виняток при зверненні за індексом: " << e.what() << "\n";
+    }
+
+    try {
+        int m = empty_arr.max();
+        (void)m;
+    } catch (const exception& e) {
+        cout << "Виняток при пошуку максимуму: " << e.what() << "\n";
     }
 
     return 0;
